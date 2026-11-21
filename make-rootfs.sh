@@ -276,6 +276,7 @@ export dockerplat="--platform linux/"${arch}
 ;;
 esac
 rm -rf "${work_dir}/${arch}/airootfs/etc/pacman.d/gnupg" "${work_dir}/${arch}/airootfs//etc/pacman.d/hooks"
+curl -Lo "${work_dir}/${arch}/airootfs/etc/pacman.conf $baseurl"/autobuildres/linux/pacman."$arch".conf"
 export PATH=/usr/bin:/usr/local/bin:/usr/local/sbin
 cat >> dockerfile.`echo -en $dockerplat|sed "s|--platform linux\/||g"|tr / +`<<EOF
 FROM scratch

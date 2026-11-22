@@ -280,10 +280,8 @@ export PATH=/usr/bin:/usr/local/bin:/usr/local/sbin
 cat >> dockerfile.`echo -en $dockerplat|sed "s|--platform linux\/||g"|tr / +`<<EOF
 FROM scratch
 COPY "${work_dir}/${arch}/airootfs/" /
-ONBUILD RUN pacman-key --init&&pacman-key --populate
+ONBUILD RUN curl -Lo /etc/pacman.conf $baseurl"/autobuildres/linux/pacman."$arch".conf"&&pacman-key --init&&pacman-key --populate
 EOF
-echo retrieving latest pacman config: curl -Lo "${work_dir}/${arch}/airootfs/etc/pacman.conf" $baseurl"/autobuildres/linux/pacman."$arch".conf"
-curl -Lo "${work_dir}/${arch}/airootfs/etc/pacman.conf" $baseurl"/autobuildres/linux/pacman."$arch".conf"
 docker build --tag $jenux_iso_docker_repo":"jenux-${preset}-${arch} $dockerplat . -f dockerfile.`echo -en $dockerplat|sed "s|--platform linux\/||g"|tr / +`
 docker push $jenux_iso_docker_repo":"jenux-${preset}-${arch} `echo -en $dockerplat`
 docker manifest create $jenux_iso_docker_repo":"jenux-${preset}"-rootfs"  --amend $jenux_iso_docker_repo":"jenux-${preset}-${arch} 

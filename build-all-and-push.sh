@@ -13,6 +13,7 @@ cp /etc/pacman.conf /etc/pacman.conf.prejenuxiso
 curl -sLo /etc/pacman.conf $baseurl/autobuildres/linux/pacman.conf
 pacman -Sy
 echo $DOCKERPAT|docker login -u $DOCKERUSERNAME -p -
+docker pull $jenux_iso_docker_repo":"jenux-${jenux_iso_preset}"-rootfs"
 rm -rf work
 for arch in "x86_64" "i686" "aarch64";do
 cat > .env<<EOF
